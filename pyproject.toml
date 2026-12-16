@@ -1,0 +1,52 @@
+[project]
+name = "tally"
+version = "0.1.0"
+description = "Idempotent double-entry ledger API built with Flask"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "flask>=3.1,<4.0",
+    "flask-migrate>=4.0,<5.0",
+    "flask-smorest>=0.45,<1.0",
+    "flask-sqlalchemy>=3.1,<4.0",
+    "gunicorn>=23.0,<24.0",
+    "marshmallow>=3.23,<4.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "redis>=5.2,<6.0",
+    "sqlalchemy>=2.0,<3.0",
+    "structlog>=24.4,<26.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13,<2.0",
+    "pre-commit>=4.0,<5.0",
+    "pytest>=8.3,<9.0",
+    "pytest-cov>=6.0,<7.0",
+    "ruff>=0.8,<1.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = [
+    "flask_migrate.*",
+    "flask_smorest.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
